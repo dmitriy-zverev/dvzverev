@@ -25,7 +25,7 @@
 | Тесты      | Vitest (unit), Playwright (e2e), axe, Lighthouse CI    |
 | Production | Только `dist/` на VPS; без Node/API на сервере         |
 
-**Вне скоупа v1:** React runtime, GSAP, формы, аналитика, CMS, content-bot.
+**Вне скоупа v1:** React runtime, GSAP, формы, аналитика, CMS.
 
 ---
 

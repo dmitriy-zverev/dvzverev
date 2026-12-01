@@ -1,9 +1,5 @@
-# Append to the shared Caddyfile. Both containers must use dvzverev_edge.
-# Cabinet API: dvzverev-cabinet joins dvzverev_edge (see compose.production.yaml).
+# Append to the shared Caddyfile. The web container joins dvzverev_edge.
 www.dvzverev.ru {
-    handle /bot/api/* {
-        reverse_proxy dvzverev-cabinet:8787
-    }
     reverse_proxy dvzverev-web:8080
 }
 
