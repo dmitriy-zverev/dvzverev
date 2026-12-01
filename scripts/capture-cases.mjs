@@ -7,7 +7,7 @@ try {
     ['sniper-search', 'https://sniper-search.ru/'],
     ['reppi', 'https://reppy.ru/'],
     ['mayak', 'https://mayakpulse.ru/'],
-    ['recall', 'https://recall.dvzverev.ru/'],
+    ['good-snab', 'https://good-snab.ru/'],
   ]) {
     const page = await browser.newPage({
       viewport: { width: 1200, height: 780 },
