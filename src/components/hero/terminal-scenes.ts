@@ -32,6 +32,19 @@ const botBroken = [
 ].join('\n');
 const botFixed = botBroken.replace('    message.answer(', '    await message.answer(');
 
+const deployScript = [
+  '#!/usr/bin/env bash',
+  'set -euo pipefail',
+  '',
+  'pnpm build',
+  'pnpm precompress',
+  'pnpm size-budget',
+  '',
+  'tar -czf release.tgz dist deploy/',
+  'scp release.tgz prod:/opt/app/',
+  "ssh prod 'bash /opt/app/deploy.sh'",
+].join('\n');
+
 type LogLine = { text: string; tone?: 'error' | 'success' | 'command' | 'muted' };
 export type TerminalStep = {
   duration: number;
@@ -97,6 +110,65 @@ export const terminalScenes: { file: string; label: string; steps: TerminalStep[
           { text: '{"title":"Новый сайт","status":"created"}' },
         ],
         status: 'API готов',
+      },
+    ],
+  },
+  {
+    file: 'deploy.sh',
+    label: 'Вывожу сайт в прод',
+    steps: [
+      {
+        duration: 9000,
+        source: deployScript,
+        mode: 'type',
+        logs: [{ text: '~/projects/landing', tone: 'muted' }],
+        status: 'Пишу деплой',
+      },
+      {
+        duration: 2200,
+        source: deployScript,
+        logs: [
+          { text: '$ pnpm build', tone: 'command' },
+          { text: '✓ built in 1.2s', tone: 'success' },
+        ],
+        status: 'Собираю проект',
+      },
+      {
+        duration: 2400,
+        source: deployScript,
+        logs: [
+          { text: '$ pnpm size-budget', tone: 'command' },
+          { text: '✓ budget ok', tone: 'success' },
+        ],
+        status: 'Проверяю размер',
+      },
+      {
+        duration: 2400,
+        source: deployScript,
+        logs: [
+          { text: '$ scp release.tgz prod:/opt/app/', tone: 'command' },
+          { text: 'release.tgz 1.8 MB', tone: 'success' },
+        ],
+        status: 'Загружаю релиз',
+      },
+      {
+        duration: 2800,
+        source: deployScript,
+        logs: [
+          { text: "$ ssh prod 'bash /opt/app/deploy.sh'", tone: 'command' },
+          { text: 'container replaced', tone: 'success' },
+        ],
+        status: 'Обновляю контейнер',
+      },
+      {
+        duration: 4200,
+        source: deployScript,
+        logs: [
+          { text: '$ curl -fsS https://site.ru', tone: 'command' },
+          { text: 'HTTP/2 200', tone: 'success' },
+          { text: 'TLS ok · мониторинг включён', tone: 'success' },
+        ],
+        status: 'Сайт в проде',
       },
     ],
   },

@@ -1,7 +1,7 @@
 import { expect, test, type Page, type Locator } from '@playwright/test';
 
 async function advanceUntil(page: Page, locator: Locator, text: string) {
-  for (let step = 0; step < 250; step++) {
+  for (let step = 0; step < 500; step++) {
     if ((await locator.textContent())?.includes(text)) return;
     await page.clock.runFor(100);
   }
@@ -18,6 +18,10 @@ test('coding demo types, reports an error, fixes it and switches projects', asyn
   await expect(page.locator('[data-terminal-logs]')).toContainText('F821');
   await advanceUntil(page, page.locator('[data-terminal-logs]'), '201');
   await expect(page.locator('[data-terminal-logs]')).toContainText('201');
+  await advanceUntil(page, page.locator('[data-terminal-file]'), 'deploy.sh');
+  await expect(page.locator('[data-terminal-file]')).toHaveText('deploy.sh');
+  await advanceUntil(page, page.locator('[data-terminal-logs]'), 'HTTP/2 200');
+  await expect(page.locator('[data-terminal-status]')).toHaveText('Сайт в проде');
   await advanceUntil(page, page.locator('[data-terminal-file]'), 'bot.py');
   await expect(page.locator('[data-terminal-file]')).toHaveText('bot.py');
   await page.getByRole('button', { name: 'Приостановить анимацию кода' }).click();

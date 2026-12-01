@@ -26,6 +26,12 @@ const rawServices: ServiceDirection[] = [
     outcome: 'Быстрый проверяемый релиз без тупиковой архитектуры',
     examples: 'прототип, аналитика, итерации, поддержка',
   },
+  {
+    id: 'launch',
+    title: 'Запуск в прод',
+    outcome: 'Работающий адрес, а не папка с файлами',
+    examples: 'сервер, домен, HTTPS, Docker, CI/CD, мониторинг',
+  },
 ];
 
 export const services: ServiceDirection[] = rawServices.map((item) =>

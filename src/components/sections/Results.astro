@@ -17,6 +17,11 @@ const moments = [
     text: 'Нужные поля появляются там, где ими пользуются.',
     route: 'API → database → dashboard',
   },
+  {
+    title: 'Сайт в проде',
+    text: 'Изменения уезжают на сервер и сразу доступны по HTTPS.',
+    route: 'build → deploy → healthcheck → https',
+  },
 ];
 ---
 
@@ -25,7 +30,7 @@ const moments = [
     <p class="section-label">Scene 02</p>
     <div class={styles['section-intro']}>
       <h2 class="section-title" id="results-title">Вы видите результат</h2>
-      <p>Три законченных пользовательских момента. Наведите — увидите, какая система сработала под действием.</p>
+      <p>Четыре законченных пользовательских момента. Наведите — увидите, какая система сработала под действием.</p>
     </div>
 
     <div class={styles['moment-grid']}>

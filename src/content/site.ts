@@ -6,13 +6,13 @@ export const site: SiteContent = {
   githubUrl: 'https://github.com/dmitriy-zverev',
   email: 'dmitriy.v.zverev@yandex.ru',
   headerBrand: 'dmitriy-zverev',
-  headerRole: 'PYTHON / PRODUCT ENGINEER',
+  headerRole: 'FULL-STACK / PRODUCT ENGINEER',
   fullName: 'Дмитрий Зверев',
-  title: 'Дмитрий Зверев — разработка сайтов, ботов и Python backend',
+  title: 'Дмитрий Зверев — сайты под ключ: frontend, backend и запуск в прод',
   description:
-    'Сайты, Telegram/MAX-боты и backend-системы — от идеи до запуска. Python backend и полный цифровой продукт.',
+    'Сайты, Telegram/MAX-боты и backend-системы — от идеи до продакшена. Frontend, backend, сервер и запуск.',
   heroHeadline: 'Собираю сайты, ботов и backend, которые работают.',
-  heroSubline: 'Сайты, Telegram/MAX-боты и backend-системы — от идеи до запуска.',
+  heroSubline: 'Сайты, боты и backend — от первой версии до работающего адреса.',
   heroCtaLabel: 'Написать',
   heroCtaMicro: 'Отвечу лично и помогу вам определить первый релиз.',
   heroSecondaryLabel: 'Проекты',
@@ -29,6 +29,11 @@ export const site: SiteContent = {
     {
       question: 'Как формируется стоимость?',
       answer: 'После разбора задачи: объём первого релиза, риски, сроки. Без скрытых этапов.',
+    },
+    {
+      question: 'Вы только backend или делаете сайт целиком?',
+      answer:
+        'Делаю целиком: интерфейс, backend, боты и интеграции, а затем запуск на сервере — домен, HTTPS, деплой и мониторинг.',
     },
     {
       question: 'Работаете ли с готовым дизайном или командой?',
@@ -53,20 +58,21 @@ export const site: SiteContent = {
     'Выбираю технологии под задачу.',
     'Оставляю понятный код, документацию и точки контроля.',
     'Могу подключиться один или усилить существующую команду.',
+    'Довожу до прода: домен, HTTPS, деплой и мониторинг.',
   ],
   stackGroups: [
-    { role: 'interface', items: 'React, TypeScript, JavaScript' },
+    { role: 'interface', items: 'React, TypeScript, Astro, JavaScript' },
     { role: 'application', items: 'Python, FastAPI, Django/DRF' },
     { role: 'data', items: 'PostgreSQL, MySQL, Redis, SQLAlchemy, Alembic' },
     { role: 'async', items: 'TaskIQ, Celery, RabbitMQ, Kafka' },
-    { role: 'delivery', items: 'Docker, CI/CD, Jenkins, Linux' },
+    { role: 'delivery', items: 'Docker, CI/CD, Nginx, Jenkins, Linux' },
     { role: 'observe', items: 'Prometheus, Grafana, OpenTelemetry' },
     { role: 'tools', items: 'Go для CLI (базовый уровень)' },
   ],
   aboutBio:
-    'Я Дмитрий, Python backend-разработчик с опытом коммерческой разработки более трёх лет. Проектирую API, данные, фоновые процессы и интеграции, а когда задаче нужен целый продукт — собираю вокруг них интерфейс, бота и инфраструктуру запуска.',
+    'Я Дмитрий, full-stack-разработчик с опытом коммерческой разработки более трёх лет. Пишу backend на Python, собираю интерфейсы на React и Astro и вывожу продукт в прод: сервер, домен, HTTPS, деплой и наблюдение. От структуры данных и API до вёрстки и работающего адреса.',
   contactHeadline: 'Есть задача?',
   contactAccent: 'Соберём вместе.',
   contactSubline: 'Опишите задачу — отвечу лично и предложу формат первого релиза.',
-  footerTagline: 'Python backend · сайты · боты · запуск продукта',
+  footerTagline: 'Сайты · боты · backend · деплой в прод',
 };

@@ -16,19 +16,22 @@ import CodeTerminal from './CodeTerminal.astro';
     </div>
     <div class={styles.workspace}>
       <div class={styles.copy}>
-        <p class={styles.intro}><span class={styles.number} aria-hidden="true">01</span><span class={styles.identity}><span>Дмитрий Зверев</span><span class={styles.comment}>Python-разработчик</span></span></p>
+        <p class={styles.intro}><span class={styles.number} aria-hidden="true">01</span><span class={styles.identity}><span>Дмитрий Зверев</span><span class={styles.comment}>Full-stack-разработчик</span></span></p>
         <h1 id="hero-title" class={styles.title}>
           <span>Сайты.</span>
           <span>Боты.</span>
           <span class={styles.accent}>Backend.</span>
         </h1>
-        <p class={styles.description}>Сайты и личные кабинеты, Telegram/MAX-боты, API и интеграции — с нуля или в вашем проекте.</p>
-        <p class={styles.experience}>Более 3 лет коммерческой разработки. Python backend, интерфейсы на React и запуск на сервере.</p>
+        <p class={styles.description}>Сайты и личные кабинеты, Telegram/MAX-боты, API и интеграции — с нуля до продакшена.</p>
+        <p class={styles.experience}>Более 3 лет коммерческой разработки. Пишу frontend и backend, поднимаю сервер и вывожу проект в прод.</p>
         <div class={styles.actions}>
           <a class="button button-primary" href={site.telegramUrl} {...externalLink}>Обсудить проект <Arrow /></a>
           <a class={styles.workLink} href="#cases">Смотреть проекты <Arrow direction="down" /></a>
         </div>
-        <p class={styles.stack} aria-label="Технологии">{['Python', 'FastAPI', 'Go', 'Rust', 'React', 'TypeScript', 'Docker'].map(item => <span>{item}</span>)}</p>
+        <p class={styles.stack} aria-label="Технологии">{['Python', 'FastAPI', 'React', 'TypeScript', 'Astro', 'Docker', 'CI/CD'].map(item => <span>{item}</span>)}</p>
+        <p class={styles.cycle} aria-label="Полный цикл работы">
+          <span>дизайн</span><span>frontend</span><span>backend</span><span>деплой</span><span>поддержка</span>
+        </p>
       </div>
       <div class={styles.art}>
         <CodeTerminal />

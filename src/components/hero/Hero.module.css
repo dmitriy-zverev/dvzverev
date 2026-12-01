@@ -117,6 +117,21 @@
   color: var(--color-lavender);
 }
 .stack > span { white-space: nowrap; }
+.cycle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin: 0.75rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-muted);
+}
+.cycle > span:not(:last-child)::after {
+  content: '→';
+  margin-left: 0.55rem;
+  color: var(--color-sage);
+}
 .art {
   align-self: stretch;
   min-width: 0;
